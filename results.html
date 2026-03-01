@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriAssist-MP | Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<input type="hidden" id="pageLang" value="{{ lang }}">
+<div class="container">
+    <header>
+        <div class="lang-switch-container">
+            <button id="lang-toggle" onclick="toggleLanguage()">🇮🇳 हिंदी में बदलें</button>
+        </div>
+        <h1 data-lang="res_title">Recommended Fertilizers</h1>
+        <a href="/" class="back-link" data-lang="res_back">← Back to Search</a>
+    </header>
+
+    <div class="summary">
+        <p>
+            <span data-lang="res_showing">Showing results for:</span> 
+            <strong>{{ inputs.soil }} Soil</strong> | 
+            <span data-lang="res_budget">Budget:</span> 
+            <strong>₹{{ inputs.budget }}</strong>
+        </p>
+    </div>
+
+    <div class="results-grid">
+        {% for item in results %}
+        <div class="card result-card {% if item.score > 80 %}top-pick{% endif %}">
+            
+            {% if item.is_subsidized %}
+            <span class="badge subsidy" data-lang="res_subsidy">✅ Govt. Subsidized</span>
+            {% endif %}
+
+            <div class="card-header">
+                <h3>{{ item.name }}</h3>
+                <span class="price">₹{{ item.price }} / <span data-lang="res_bag">bag</span></span>
+            </div>
+            
+            <div class="metrics">
+                <span class="score"><span data-lang="res_score">Suitability Score:</span> <strong>{{ item.score }}/100</strong></span>
+                <span class="npk">NPK: {{ item.npk }}</span>
+            </div>
+
+            <div class="explanation-box">
+                <h4 data-lang="res_why">Why this recommendation?</h4>
+                <ul>
+                    {% for reason in item.explanations %}
+                    <li>{{ reason }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+<script>
+    // Appending result page specific translations to the main dictionary
+    if (typeof translations !== 'undefined') {
+        translations['en'] = { ...translations['en'],
+            'res_title': 'Recommended Fertilizers',
+            'res_back': '← Back to Search',
+            'res_showing': 'Showing results for:',
+            'res_budget': 'Budget:',
+            'res_subsidy': '✅ Govt. Subsidized',
+            'res_bag': 'bag',
+            'res_score': 'Suitability Score:',
+            'res_why': 'Why this recommendation?'
+        };
+        translations['hi'] = { ...translations['hi'],
+            'res_title': 'अनुशंसित उर्वरक',
+            'res_back': '← वापस जाएँ',
+            'res_showing': 'परिणाम:',
+            'res_budget': 'बजट:',
+            'res_subsidy': '✅ सरकारी सब्सिडी उपलब्ध',
+            'res_bag': 'बोरी',
+            'res_score': 'उपयोगिता स्कोर:',
+            'res_why': 'यह सिफारिश क्यों?'
+        };
+    }
+</script>
+
+</body>
+</html>

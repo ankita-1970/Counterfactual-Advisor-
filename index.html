@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriAssist-MP | Farmer Input</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ── Geolocation Widget ── */
+        .geo-widget {
+            margin-bottom: 6px;
+        }
+
+        #geo-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #e8f5e9;
+            color: #1b5e20;
+            border: 2px solid #2ecc71;
+            border-radius: 8px;
+            padding: 9px 18px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.25s, transform 0.15s;
+            width: 100%;
+            justify-content: center;
+            margin-bottom: 8px;
+        }
+
+        #geo-btn:hover:not(:disabled) {
+            background: #c8e6c9;
+            transform: translateY(-1px);
+        }
+
+        #geo-btn:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        .geo-status {
+            display: none;
+            font-size: 13px;
+            padding: 7px 12px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .geo-status--loading  { background: #fff9c4; color: #795548; }
+        .geo-status--success  { background: #e8f5e9; color: #2e7d32; }
+        .geo-status--warning  { background: #fff3e0; color: #e65100; }
+        .geo-status--error    { background: #ffebee; color: #c62828; }
+
+        .geo-divider {
+            font-size: 12px;
+            color: #888;
+            margin: 6px 0 4px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="lang-switch-container">
+            <button id="lang-toggle" onclick="toggleLanguage()">🇮🇳 हिंदी में बदलें</button>
+        </div>
+
+        <h1 id="app-title" data-lang="title">🌾 AgriAssist-MP</h1>
+        <p id="app-subtitle" data-lang="subtitle">Smart Fertilizer Recommendations for Madhya Pradesh Wheat Farmers</p>
+    </header>
+
+    <div class="card form-card">
+        <h2 data-lang="form_title">Enter Farm Details</h2>
+        <form action="/recommend" method="POST">
+            <input type="hidden" name="lang" id="selectedLang" value="en">
+
+            <!-- ── District field with auto-detect ── -->
+            <div class="form-group">
+                <label for="district" data-lang="label_district">District (MP)</label>
+
+                <!-- Geolocation widget -->
+                <div class="geo-widget">
+                    <button type="button" id="geo-btn" onclick="detectLocation()">
+                        📍 Detect My Location
+                    </button>
+                    <div id="geo-status" class="geo-status"></div>
+                </div>
+
+                <!-- Manual fallback label -->
+                <div class="geo-divider" data-lang="geo_fallback_label">Or select manually:</div>
+
+                <!-- Dropdown — stays as fallback; auto-detect will select the matching option
+                     or inject a new one if the district isn't in the list -->
+                <select name="district" id="district" required>
+                    <option value="" disabled selected data-lang="select_district">Select District</option>
+                    <option value="Bhopal">Bhopal (भोपाल)</option>
+                    <option value="Indore">Indore (इंदौर)</option>
+                    <option value="Ujjain">Ujjain (उज्जैन)</option>
+                    <option value="Sehore">Sehore (सीहोर)</option>
+                    <option value="Vidisha">Vidisha (विदिशा)</option>
+                </select>
+
+                <!-- Hidden input carries the raw detected district when it's not in the list -->
+                <input type="hidden" id="detectedDistrict" name="detectedDistrict" value="">
+            </div>
+
+            <div class="form-group">
+                <label for="soil" data-lang="label_soil">Soil Type</label>
+                <select name="soil" id="soil" required>
+                    <option value="Black" data-lang="opt_black">Black Soil (Kali Mitti)</option>
+                    <option value="Alluvial" data-lang="opt_alluvial">Alluvial Soil (Jalodh Mitti)</option>
+                    <option value="Red" data-lang="opt_red">Red-Yellow Soil (Lal-Pili Mitti)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="irrigation" data-lang="label_irrigation">Irrigation Availability</label>
+                <select name="irrigation" id="irrigation" required>
+                    <option value="High" data-lang="opt_high">High (Tube well/Canal)</option>
+                    <option value="Moderate" data-lang="opt_mod">Moderate</option>
+                    <option value="Low" data-lang="opt_low">Low (Rainfed)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="budget" data-lang="label_budget">Budget per Bag (₹)</label>
+                <input type="number" name="budget" id="budgetInput" placeholder="e.g. 1500" required>
+            </div>
+
+            <button type="submit" class="btn-primary" data-lang="btn_submit">Get Recommendations</button>
+        </form>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

@@ -1,0 +1,161 @@
+:root {
+    --primary-green: #2ecc71;
+    --dark-green: #27ae60;
+    --soil-brown: #8d6e63;
+    --bg-color: #f4f9f4;
+    --card-bg: #ffffff;
+    --text-color: #333;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+h1 { color: var(--dark-green); margin-bottom: 5px;}
+h2 { color: var(--soil-brown); margin-top: 0;}
+
+.card {
+    background: var(--card-bg);
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    padding: 25px;
+    margin-bottom: 20px;
+}
+
+/* Form Styles */
+.form-group {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+select, input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+.btn-primary {
+    background-color: var(--dark-green);
+    color: white;
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-green);
+}
+
+/* Result Styles */
+.result-card {
+    border-left: 5px solid transparent;
+}
+
+.top-pick {
+    border-left: 5px solid var(--primary-green);
+    background-color: #e8f5e9; /* Light green tint */
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.price {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: var(--soil-brown);
+}
+
+.badge {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 0.8em;
+    margin-bottom: 10px;
+}
+
+.subsidy {
+    background-color: #ffeb3b;
+    color: #555;
+    font-weight: bold;
+}
+
+.explanation-box {
+    background-color: rgba(255,255,255,0.7);
+    border: 1px solid #eee;
+    padding: 10px;
+    border-radius: 5px;
+    margin-top: 15px;
+}
+
+.explanation-box h4 {
+    margin: 0 0 5px 0;
+    font-size: 0.9em;
+    color: #666;
+}
+
+.explanation-box ul {
+    margin: 0;
+    padding-left: 20px;
+    font-size: 0.9em;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 10px;
+    color: var(--dark-green);
+    text-decoration: none;
+}
+
+/* Add to your existing CSS */
+
+.lang-switch-container {
+    text-align: right;
+    margin-bottom: 10px;
+}
+
+#lang-toggle {
+    background-color: transparent;
+    border: 2px solid var(--dark-green);
+    color: var(--dark-green);
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+#lang-toggle:hover {
+    background-color: var(--dark-green);
+    color: white;
+}
